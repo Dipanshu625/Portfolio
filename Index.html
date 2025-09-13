@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login & Signup — Demo</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#6366f1;--muted:#94a3b8;--glass: rgba(255,255,255,0.03)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,#071027 0%, #071a2b 100%);color:#e6eef8;display:flex;align-items:center;justify-content:center;height:100vh}
+    .container{width:100%;max-width:920px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:24px;box-shadow:0 8px 30px rgba(2,6,23,0.7)}
+    .hero{padding:18px;display:flex;flex-direction:column;gap:12px}
+    .logo{font-weight:700;font-size:20px;color:var(--accent)}
+    .lead{color:var(--muted);line-height:1.4}
+
+    .card{background:var(--card);padding:18px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .tabs{display:flex;gap:8px;margin-bottom:14px}
+    .tab{flex:1;padding:10px 12px;text-align:center;border-radius:8px;cursor:pointer;background:transparent;border:1px solid transparent}
+    .tab.active{background:linear-gradient(90deg, rgba(99,102,241,0.12), rgba(99,102,241,0.06));border-color:rgba(99,102,241,0.18);color:var(--accent);font-weight:600}
+
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type=text],input[type=email],input[type=password]{width:100%;padding:10px 12px;border-radius:8px;background:var(--glass);border:1px solid rgba(255,255,255,0.04);color:inherit}
+    .row{display:flex;gap:10px}
+    .row .col{flex:1}
+    .btn{display:inline-block;padding:10px 14px;border-radius:8px;background:var(--accent);border:none;color:white;cursor:pointer}
+    .mutebtn{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+    .helper{font-size:13px;color:var(--muted);margin-top:8px}
+    .small{font-size:12px;color:#ffb86b}
+    .success{font-size:13px;color:#7ee787}
+    .error{font-size:13px;color:#ff7b7b}
+
+    .or{display:flex;align-items:center;gap:12px;margin:16px 0}
+    .or div{height:1px;background:rgba(255,255,255,0.03);flex:1}
+
+    @media (max-width:880px){
+      .container{grid-template-columns:1fr;max-width:520px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <div class="logo">MyPortfolio</div>
+      <h2 style="margin:0">Welcome!</h2>
+      <p class="lead">Demo login & signup for your portfolio site. This is client-side only (for learning). If you want server-side auth, I can add Node/Express + database.</p>
+      <div class="card" style="margin-top:auto">
+        <strong>Tips</strong>
+        <ul style="margin:8px 0 0 18px;color:var(--muted)">
+          <li>Signup stores user locally in your browser (localStorage)</li>
+          <li>Use a real backend for production to store passwords securely (hashed)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div>
+      <div class="card" id="authCard">
+        <div class="tabs">
+          <div class="tab active" data-tab="login">Login</div>
+          <div class="tab" data-tab="signup">Sign Up</div>
+        </div>
+
+        <!-- LOGIN -->
+        <form id="loginForm">
+          <div id="loginFields">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" type="email" placeholder="you@example.com" required />
+
+            <label for="loginPass" style="margin-top:10px">Password</label>
+            <div style="display:flex;gap:8px;align-items:center">
+              <input id="loginPass" type="password" placeholder="Password" required />
+              <button type="button" class="mutebtn" id="toggleLoginPwd">Show</button>
+            </div>
+
+            <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)"><input type="checkbox" id="remember" /> Remember me</label>
+              <a href="#" id="fakeForgot" style="color:var(--muted);font-size:13px;text-decoration:none">Forgot?</a>
+            </div>
+
+            <div style="margin-top:14px">
+              <button class="btn" type="submit">Login</button>
+            </div>
+
+            <p class="helper" id="loginMsg"></p>
+          </div>
+        </form>
+
+        <!-- SIGNUP -->
+        <form id="signupForm" style="display:none">
+          <label for="name">Full name</label>
+          <input id="name" type="text" placeholder="Your name" required />
+
+          <label for="signupEmail" style="margin-top:10px">Email</label>
+          <input id="signupEmail" type="email" placeholder="you@example.com" required />
+
+          <div class="row" style="margin-top:10px">
+            <div class="col">
+              <label for="pass">Password</label>
+              <input id="pass" type="password" placeholder="Password" required />
+            </div>
+            <div class="col">
+              <label for="confirm">Confirm</label>
+              <input id="confirm" type="password" placeholder="Confirm password" required />
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <button class="btn" type="submit">Create account</button>
+            <button type="button" class="mutebtn" id="clearStorage">Clear demo data</button>
+          </div>
+
+          <p class="helper" id="signupMsg"></p>
+        </form>
+      </div>
+
+      <div style="margin-top:12px;text-align:center;color:var(--muted);font-size:13px">Built for demo • Client-side only</div>
+    </div>
+  </div>
+
+  <script>
+    // Simple client-side auth demo using localStorage.
+    const tabs = document.querySelectorAll('.tab');
+    const loginForm = document.getElementById('loginForm');
+    const signupForm = document.getElementById('signupForm');
+    const loginMsg = document.getElementById('loginMsg');
+    const signupMsg = document.getElementById('signupMsg');
+
+    tabs.forEach(t=>t.addEventListener('click', ()=>{
+      tabs.forEach(x=>x.classList.remove('active'));
+      t.classList.add('active');
+      const which = t.dataset.tab;
+      if(which==='login'){ loginForm.style.display='block'; signupForm.style.display='none'; }
+      else{ loginForm.style.display='none'; signupForm.style.display='block'; }
+      loginMsg.textContent=''; signupMsg.textContent='';
+    }));
+
+    // Toggle password visibility
+    document.getElementById('toggleLoginPwd').addEventListener('click', ()=>{
+      const p = document.getElementById('loginPass');
+      p.type = p.type === 'password' ? 'text' : 'password';
+      document.getElementById('toggleLoginPwd').textContent = p.type === 'password' ? 'Show' : 'Hide';
+    });
+
+    // Helper: save user in localStorage (demo only)
+    function saveUser(user){
+      const users = JSON.parse(localStorage.getItem('demo_users') || '{}');
+      if(users[user.email]) return false; // already exists
+      users[user.email] = user; // store plain password (NOT for production)
+      localStorage.setItem('demo_users', JSON.stringify(users));
+      return true;
+    }
+
+    function findUser(email){
+      const users = JSON.parse(localStorage.getItem('demo_users') || '{}');
+      return users[email] || null;
+    }
+
+    // Signup handler
+    signupForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      signupMsg.className='helper';
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('signupEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('pass').value;
+      const confirm = document.getElementById('confirm').value;
+      if(!name || !email || !pass || !confirm){ signupMsg.textContent='Please fill all fields.'; signupMsg.className='error'; return; }
+      if(pass.length < 6){ signupMsg.textContent='Password should be at least 6 characters.'; signupMsg.className='error'; return; }
+      if(pass !== confirm){ signupMsg.textContent='Passwords do not match.'; signupMsg.className='error'; return; }
+      const ok = saveUser({name, email, password: pass, created: new Date().toISOString()});
+      if(!ok){ signupMsg.textContent='User with this email already exists.'; signupMsg.className='error'; return; }
+      signupMsg.textContent = 'Account created successfully. You may login now.'; signupMsg.className='success';
+      signupForm.reset();
+      // switch to login
+      tabs[0].click();
+    });
+
+    // Login handler
+    loginForm.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      loginMsg.className='helper';
+      const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPass').value;
+      const user = findUser(email);
+      if(!user){ loginMsg.textContent='User not found. Please signup.'; loginMsg.className='error'; return; }
+      if(user.password !== pass){ loginMsg.textContent='Invalid credentials.'; loginMsg.className='error'; return; }
+      loginMsg.textContent = `Welcome back, ${user.name || 'user'}!`; loginMsg.className='success';
+      // pretend to redirect to dashboard (for demo)
+      setTimeout(()=>{
+        alert('Logged in! (demo) — you can now redirect to your portfolio dashboard.');
+      },250);
+    });
+
+    // Clear demo data
+    document.getElementById('clearStorage').addEventListener('click', ()=>{
+      if(confirm('Clear demo user data from this browser?')){
+        localStorage.removeItem('demo_users');
+        signupMsg.textContent='Demo data cleared.'; signupMsg.className='helper';
+      }
+    });
+
+    // small UX: prefill login if only one user exists
+    (function prefill(){
+      try{
+        const users = JSON.parse(localStorage.getItem('demo_users')||'{}');
+        const keys = Object.keys(users);
+        if(keys.length===1){ document.getElementById('loginEmail').value = keys[0]; }
+      }catch(e){}
+    })();
+  </script>
+</body>
+</html>
